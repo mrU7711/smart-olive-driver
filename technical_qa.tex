@@ -1,0 +1,58 @@
+\documentclass[11pt, a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[margin=1in]{geometry}
+\usepackage{titlesec}
+\usepackage{parskip}
+
+% Title Format
+\titleformat{\section}{\large\bfseries\uppercase}{}{0em}{}[\titlerule]
+
+\title{\textbf{Smart Olive Chain - Technical Q\&A Cheat Sheet}}
+\author{Hackatum Team}
+\date{\today}
+
+\begin{document}
+
+\maketitle
+
+\section{General Architecture \& Connectivity}
+
+\textbf{Q: What happens if the truck loses internet connection in a remote area?} \\
+\textit{A:} The system uses a "Store and Forward" mechanism. The IoT unit and the mobile app cache all sensor data locally. Once connectivity (4G/5G) is restored, the data is automatically synced to the cloud. No quality data is lost, ensuring the final report is complete.
+
+\textbf{Q: Is the system scalable to thousands of trucks?} \\
+\textit{A:} Yes. We use a serverless architecture (Supabase/Node.js). This means the backend automatically scales resources up or down based on demand, without us needing to manage physical servers.
+
+\section{Mobile Application (Driver App)}
+
+\textbf{Q: Why did you choose React Native (Expo)?} \\
+\textit{A:} It allows us to build for both Android and iOS using a single codebase. This speeds up development significantly and ensures feature parity for all drivers regardless of their device.
+
+\textbf{Q: Does the app drain the driver's battery?} \\
+\textit{A:} We optimized the app to be energy-efficient. Heavy processing (like complex route calculation) is offloaded to the cloud. The app mainly acts as a display and data logger, which consumes minimal power.
+
+\section{Artificial Intelligence (AI) \& Algorithms}
+
+\textbf{Q: How does the "Smoothest Route" algorithm actually work?} \\
+\textit{A:} Standard GPS apps optimize for \textit{time}. Our algorithm uses a weighted graph (A* algorithm) where "road roughness" is a cost. We penalize roads with known potholes or unpaved surfaces. The AI might choose a route that is 5 minutes longer but 40\% smoother to protect the oil from agitation.
+
+\textbf{Q: How does the AI predict the oil quality (Extra Virgin vs. Virgin)?} \\
+\textit{A:} It uses a predictive model (like an LSTM or Regression model) trained on chemical principles. We know that \textit{High Temperature + Time + Agitation = Oxidation}. The AI takes these real-time inputs and forecasts the final Acidity (pH) level. If the predicted acidity exceeds 0.8\%, it warns that the "Extra Virgin" status is at risk.
+
+\section{IoT \& Hardware}
+
+\textbf{Q: How do the sensors communicate with the app?} \\
+\textit{A:} The sensors (Temperature, Vibration, Lid) are connected to a central microcontroller (like an ESP32 or Raspberry Pi) on the truck. This unit broadcasts data via Bluetooth Low Energy (BLE) to the driver's phone for the dashboard, and via MQTT to the cloud for the admin.
+
+\textbf{Q: How do you detect theft or adulteration?} \\
+\textit{A:} We have a magnetic sensor on the tank's top lid. If the lid is opened at any location \textit{other} than the geofenced Pickup or Delivery zones, a "Security Breach" alert is triggered immediately.
+
+\section{Blockchain \& Security}
+
+\textbf{Q: Why do you need Blockchain? Isn't a database enough?} \\
+\textit{A:} A database can be edited by an admin (centralized trust). Blockchain provides \textit{decentralized trust}. It proves to the buyer that the quality report hasn't been tampered with after the trip. It acts as a digital notary.
+
+\textbf{Q: Do you store all the sensor data on the Blockchain?} \\
+\textit{A:} No, that would be too slow and expensive. We store the raw data in our database. We only store a cryptographic \textbf{Hash} (a digital fingerprint) of the final trip report on the Blockchain. If even one byte of the data is changed later, the hashes won't match.
+
+\end{document}

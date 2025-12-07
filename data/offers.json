@@ -1,0 +1,72 @@
+[
+  {
+    "id": "1",
+    "pickup": { "lat": 35.0382, "lon": 9.4858, "address": "Sidi Bouzid Olive Grove" },
+    "delivery": { "lat": 34.7406, "lon": 10.7603, "address": "Sfax Commercial Port" },
+    "distance": 135,
+    "remuneration": 450,
+    "loadType": "Extra Virgin Olive Oil (Bulk)",
+    "status": "available",
+    "date": "2025-12-08"
+  },
+  {
+    "id": "2",
+    "pickup": { "lat": 35.6712, "lon": 10.0982, "address": "Kairouan Oil Press" },
+    "delivery": { "lat": 36.8065, "lon": 10.1815, "address": "Tunis Export Hub" },
+    "distance": 160,
+    "remuneration": 520,
+    "loadType": "Organic Olive Oil (Bottled)",
+    "status": "available",
+    "date": "2025-12-09"
+  },
+  {
+    "id": "3",
+    "pickup": { "lat": 34.7406, "lon": 10.7603, "address": "Sfax Refinery" },
+    "delivery": { "lat": 35.8256, "lon": 10.6084, "address": "Sousse Distribution Center" },
+    "distance": 130,
+    "remuneration": 380,
+    "loadType": "Refined Olive Oil",
+    "status": "available",
+    "date": "2025-12-10"
+  },
+  {
+    "id": "4",
+    "pickup": { "lat": 33.8869, "lon": 10.0982, "address": "Gabes Oasis Press" },
+    "delivery": { "lat": 34.7406, "lon": 10.7603, "address": "Sfax Commercial Port" },
+    "distance": 140,
+    "remuneration": 480,
+    "loadType": "Premium Virgin Oil",
+    "status": "available",
+    "date": "2025-12-11"
+  },
+  {
+    "id": "5",
+    "pickup": { "lat": 36.8625, "lon": 11.0982, "address": "Kelibia Olive Estate" },
+    "delivery": { "lat": 36.8065, "lon": 10.1815, "address": "Tunis Central Market" },
+    "distance": 95,
+    "remuneration": 320,
+    "loadType": "Artisanal Olive Oil",
+    "status": "available",
+    "date": "2025-12-12"
+  },
+  {
+    "id": "6",
+    "pickup": { "lat": 35.8256, "lon": 10.6084, "address": "Sousse Sahel Press" },
+    "delivery": { "lat": 35.6712, "lon": 10.0982, "address": "Kairouan Storage" },
+    "distance": 60,
+    "remuneration": 250,
+    "loadType": "Lampante Oil (Industrial)",
+    "status": "available",
+    "date": "2025-12-12"
+  },
+  {
+    "id": "7",
+    "pickup": { "lat": 36.7256, "lon": 9.1815, "address": "Beja Northern Groves" },
+    "delivery": { "lat": 36.8065, "lon": 10.1815, "address": "Tunis Export Hub" },
+    "distance": 105,
+    "remuneration": 410,
+    "loadType": "Organic Extra Virgin",
+    "status": "available",
+    "date": "2025-12-13"
+  }
+]
